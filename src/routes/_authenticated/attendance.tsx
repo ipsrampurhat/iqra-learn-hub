@@ -20,7 +20,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { attendanceForDateQuery, classesQuery, studentsQuery } from "@/lib/queries";
 import { logActivity } from "@/lib/activity";
-import { longDate } from "@/lib/format";
+import { shortDate } from "@/lib/format";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/attendance")({
@@ -98,7 +98,7 @@ function AttendancePage() {
       await logActivity({
         action: "attendance_saved",
         entityType: "attendance",
-        entityLabel: `${rows.length} students on ${longDate(date)}`,
+        entityLabel: `${rows.length} students on ${shortDate(date)}`,
       });
       return rows.length;
     },
@@ -116,7 +116,7 @@ function AttendancePage() {
       <PageHeader
         eyebrow="Operations"
         title="Daily attendance"
-        description={`Mark who is present for ${longDate(date)}. Saved records can be corrected any time.`}
+        description={`Mark who is present for ${shortDate(date)}. Saved records can be corrected any time.`}
         actions={
           editable && (
             <>
