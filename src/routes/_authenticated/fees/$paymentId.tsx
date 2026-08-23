@@ -148,7 +148,7 @@ function ReceiptPage() {
           <tbody className="divide-y divide-border">
             <tr>
               <td className="py-2">
-                Monthly fee{p.period_month ? ` — ${monthLabel(p.period_month)}` : ""}
+                Monthly fee{invoiceMonth ? ` — ${monthLabel(invoiceMonth)}` : ""}
               </td>
               <td className="num py-2 text-right">{inr(p.amount)}</td>
             </tr>
