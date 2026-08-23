@@ -238,7 +238,7 @@ function AlertRow({
   to,
 }: {
   text: string;
-  actionLabel?: string;
+  actionLabel?: string | undefined;
   to: "/settings" | "/students";
 }) {
   return (
