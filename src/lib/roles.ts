@@ -71,40 +71,70 @@ export type Permission =
   | "teachers.manage"
   | "fees.view"
   | "fees.manage"
+  | "transport.view"
+  | "transport.manage"
+  | "attendance.view"
+  | "attendance.manage"
+  | "homework.view"
+  | "homework.manage"
+  | "exams.view"
+  | "exams.manage"
+  | "reports.view"
   | "settings.manage"
   | "users.manage"
   | "activity.view"
   | "dashboard.admin"
   | "portal.view";
 
+const ADMIN_PERMS: Permission[] = [
+  "students.view",
+  "students.manage",
+  "students.promote",
+  "teachers.view",
+  "teachers.manage",
+  "fees.view",
+  "fees.manage",
+  "transport.view",
+  "transport.manage",
+  "attendance.view",
+  "attendance.manage",
+  "homework.view",
+  "homework.manage",
+  "exams.view",
+  "exams.manage",
+  "reports.view",
+  "activity.view",
+  "dashboard.admin",
+];
+
 const PERMISSIONS: Record<AppRole, Permission[]> = {
-  super_admin: [
+  super_admin: [...ADMIN_PERMS, "settings.manage", "users.manage"],
+  office_admin: ADMIN_PERMS,
+  accountant: [
     "students.view",
-    "students.manage",
-    "students.promote",
-    "teachers.view",
-    "teachers.manage",
     "fees.view",
     "fees.manage",
-    "settings.manage",
-    "users.manage",
-    "activity.view",
+    "reports.view",
     "dashboard.admin",
   ],
-  office_admin: [
+  teacher: [
     "students.view",
-    "students.manage",
-    "students.promote",
     "teachers.view",
-    "teachers.manage",
-    "fees.view",
-    "fees.manage",
-    "activity.view",
+    "attendance.view",
+    "attendance.manage",
+    "homework.view",
+    "homework.manage",
+    "exams.view",
+    "exams.manage",
+    "reports.view",
     "dashboard.admin",
   ],
-  accountant: ["students.view", "fees.view", "fees.manage", "dashboard.admin"],
-  teacher: ["students.view", "teachers.view", "dashboard.admin"],
-  transport_staff: ["students.view", "dashboard.admin"],
+  transport_staff: [
+    "students.view",
+    "transport.view",
+    "attendance.view",
+    "dashboard.admin",
+  ],
   guardian: ["portal.view"],
   student: ["portal.view"],
 };
