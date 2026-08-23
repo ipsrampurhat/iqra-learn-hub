@@ -9,7 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Logo } from "@/components/brand/Logo";
 import { supabase } from "@/integrations/supabase/client";
-import { classesQuery, paymentQuery, settingsQuery, studentQuery } from "@/lib/queries";
+import {
+  classesQuery,
+  paymentQuery,
+  settingsQuery,
+  studentInvoicesQuery,
+  studentQuery,
+} from "@/lib/queries";
 import { inr, shortDate } from "@/lib/format";
 import { modeLabel, monthLabel } from "@/lib/fees";
 import { logActivity } from "@/lib/activity";
