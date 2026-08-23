@@ -207,8 +207,8 @@ function TransportPage() {
       />
 
       <div className="mb-5 grid gap-3 sm:grid-cols-3">
-        <StatCard label="Active routes" value={String(totals.routes)} icon={Bus} />
-        <StatCard label="Children travelling" value={String(totals.riders)} icon={Users} />
+        <StatCard label="Active routes" value={String(totals.routes)} icon={<Bus className="size-4" />} />
+        <StatCard label="Children travelling" value={String(totals.riders)} icon={<Users className="size-4" />} />
         <StatCard label="Monthly transport fee" value={inr(totals.fee)} tone="gold" />
       </div>
 
