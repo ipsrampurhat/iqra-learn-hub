@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { activityQuery } from "@/lib/queries";
-import { longDateTime } from "@/lib/format";
+import { dateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/activity")({
   component: ActivityPage,
@@ -39,7 +39,7 @@ function ActivityPage() {
               {WORDING[a.action] ?? a.action.replaceAll("_", " ")}
               {a.entity_label ? ` — ${a.entity_label}` : ""}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{longDateTime(a.created_at)}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{dateTime(a.created_at)}</p>
           </li>
         ))}
         {rows.length === 0 && (
