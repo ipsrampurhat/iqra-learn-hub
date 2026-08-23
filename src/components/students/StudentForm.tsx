@@ -176,8 +176,8 @@ function Field({
   wide,
 }: {
   label: string;
-  htmlFor?: string;
-  hint?: string;
+  htmlFor?: string | undefined;
+  hint?: string | undefined;
   children: ReactNode;
   wide?: boolean;
 }) {
@@ -207,7 +207,7 @@ export function StudentForm({
 }) {
   const [values, setValues] = useState<StudentFormValues>(initial ?? EMPTY);
   const [photo, setPhoto] = useState<File | null>(null);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof StudentFormValues, string>>>({});
 
   const classes = useQuery(classesQuery());
   const sections = useQuery(sectionsQuery());
@@ -242,7 +242,7 @@ export function StudentForm({
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const next: Record<string, string> = {};
+    const next: Partial<Record<keyof StudentFormValues, string>> = {};
     if (values.full_name.trim().length < 2) next.full_name = "Enter the student's full name.";
     if (!values.class_id) next.class_id = "Choose a class.";
     if (values.guardian_mobile && !/^[0-9+\-\s]{6,15}$/.test(values.guardian_mobile))
