@@ -44,13 +44,14 @@ export const NAV: NavGroup[] = [
     items: [
       { label: "Students", to: "/students", icon: Users, permission: "students.view" },
       { label: "New Admission", to: "/students/new", icon: UserPlus, permission: "students.manage" },
-      { label: "Teachers", to: "/teachers", icon: GraduationCap, permission: "teachers.view", soon: true },
+      { label: "Teachers", to: "/teachers", icon: GraduationCap, permission: "teachers.view" },
+      { label: "New Teacher", to: "/teachers/new", icon: UserPlus, permission: "teachers.manage" },
     ],
   },
   {
     title: "Operations",
     items: [
-      { label: "Fees & Receipts", to: "/fees", icon: Wallet, permission: "students.view", soon: true },
+      { label: "Fees & Receipts", to: "/fees", icon: Wallet, permission: "fees.view" },
       { label: "Transport", to: "/transport", icon: Bus, permission: "students.view", soon: true },
       { label: "Attendance", to: "/attendance", icon: CalendarCheck, permission: "students.view", soon: true },
       { label: "Homework", to: "/homework", icon: BookOpen, permission: "students.view", soon: true },

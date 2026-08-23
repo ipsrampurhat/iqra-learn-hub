@@ -101,6 +101,163 @@ export type Database = {
         }
         Relationships: []
       }
+      fee_invoices: {
+        Row: {
+          class_id: string | null
+          created_at: string
+          created_by: string | null
+          discount: number
+          due_date: string | null
+          extra_guide_fee: number
+          guide_fee: number
+          hostel_fee: number
+          id: string
+          notes: string | null
+          other_fee: number
+          period_month: string
+          session_id: string | null
+          status: string
+          student_id: string
+          total_amount: number
+          traveling_fee: number
+          updated_at: string
+        }
+        Insert: {
+          class_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          due_date?: string | null
+          extra_guide_fee?: number
+          guide_fee?: number
+          hostel_fee?: number
+          id?: string
+          notes?: string | null
+          other_fee?: number
+          period_month: string
+          session_id?: string | null
+          status?: string
+          student_id: string
+          total_amount?: number
+          traveling_fee?: number
+          updated_at?: string
+        }
+        Update: {
+          class_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          due_date?: string | null
+          extra_guide_fee?: number
+          guide_fee?: number
+          hostel_fee?: number
+          id?: string
+          notes?: string | null
+          other_fee?: number
+          period_month?: string
+          session_id?: string | null
+          status?: string
+          student_id?: string
+          total_amount?: number
+          traveling_fee?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fee_invoices_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fee_invoices_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "academic_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fee_invoices_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fee_payments: {
+        Row: {
+          amount: number
+          cancelled_at: string | null
+          cancelled_reason: string | null
+          collected_by: string | null
+          collected_by_name: string | null
+          created_at: string
+          id: string
+          invoice_id: string | null
+          is_cancelled: boolean
+          mode: string
+          paid_on: string
+          receipt_no: string
+          reference: string | null
+          remarks: string | null
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          cancelled_at?: string | null
+          cancelled_reason?: string | null
+          collected_by?: string | null
+          collected_by_name?: string | null
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          is_cancelled?: boolean
+          mode?: string
+          paid_on?: string
+          receipt_no: string
+          reference?: string | null
+          remarks?: string | null
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          cancelled_at?: string | null
+          cancelled_reason?: string | null
+          collected_by?: string | null
+          collected_by_name?: string | null
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          is_cancelled?: boolean
+          mode?: string
+          paid_on?: string
+          receipt_no?: string
+          reference?: string | null
+          remarks?: string | null
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fee_payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "fee_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fee_payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       guardian_students: {
         Row: {
           created_at: string
@@ -799,6 +956,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      generate_receipt_no: { Args: { _year: number }; Returns: string }
       generate_student_code: { Args: { _year: number }; Returns: string }
       generate_teacher_code: { Args: { _year: number }; Returns: string }
       has_role: {
@@ -809,6 +967,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
+      is_finance: { Args: { _user_id: string }; Returns: boolean }
       is_my_child: { Args: { _student_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       next_code: {

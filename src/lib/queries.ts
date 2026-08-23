@@ -273,3 +273,151 @@ export const myChildrenQuery = (guardianId: string | null) =>
       return data ?? [];
     },
   });
+
+export type TeacherRow = {
+  id: string;
+  teacher_code: string;
+  full_name: string;
+  photo_url: string | null;
+  dob: string | null;
+  gender: string | null;
+  parent_name: string | null;
+  address: string | null;
+  mobile: string | null;
+  whatsapp_number: string | null;
+  email: string | null;
+  qualification: string | null;
+  subject: string | null;
+  specialization: string | null;
+  experience_years: number | null;
+  designation: string | null;
+  joining_date: string | null;
+  duty_time: string | null;
+  working_days: string | null;
+  employment_status: string;
+  monthly_salary: number;
+  salary_pay_day: number | null;
+  status: string;
+  created_at: string;
+};
+
+export type InvoiceRow = {
+  id: string;
+  student_id: string;
+  session_id: string | null;
+  class_id: string | null;
+  period_month: string;
+  guide_fee: number;
+  extra_guide_fee: number;
+  traveling_fee: number;
+  hostel_fee: number;
+  other_fee: number;
+  discount: number;
+  total_amount: number;
+  due_date: string | null;
+  status: string;
+  notes: string | null;
+  created_at: string;
+};
+
+export type PaymentRow = {
+  id: string;
+  receipt_no: string;
+  student_id: string;
+  invoice_id: string | null;
+  amount: number;
+  mode: string;
+  reference: string | null;
+  paid_on: string;
+  remarks: string | null;
+  is_cancelled: boolean;
+  cancelled_reason: string | null;
+  collected_by_name: string | null;
+  created_at: string;
+};
+
+export const teachersQuery = () =>
+  queryOptions({
+    queryKey: ["teachers"],
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("teachers")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as unknown as TeacherRow[];
+    },
+  });
+
+export const teacherQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["teacher", id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("teachers")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return (data ?? null) as unknown as TeacherRow | null;
+    },
+  });
+
+/** Bills for one calendar month, e.g. month = "2026-08-01". */
+export const invoicesForMonthQuery = (month: string) =>
+  queryOptions({
+    queryKey: ["fee_invoices", month],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("fee_invoices")
+        .select("*")
+        .eq("period_month", month);
+      if (error) throw error;
+      return (data ?? []) as unknown as InvoiceRow[];
+    },
+  });
+
+export const studentInvoicesQuery = (studentId: string) =>
+  queryOptions({
+    queryKey: ["fee_invoices_student", studentId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("fee_invoices")
+        .select("*")
+        .eq("student_id", studentId)
+        .order("period_month", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as unknown as InvoiceRow[];
+    },
+  });
+
+export const paymentsQuery = (studentId?: string) =>
+  queryOptions({
+    queryKey: ["fee_payments", studentId ?? "all"],
+    queryFn: async () => {
+      let q = supabase
+        .from("fee_payments")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(studentId ? 100 : 300);
+      if (studentId) q = q.eq("student_id", studentId);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as unknown as PaymentRow[];
+    },
+  });
+
+export const paymentQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["fee_payment", id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("fee_payments")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return (data ?? null) as unknown as PaymentRow | null;
+    },
+  });

@@ -68,6 +68,9 @@ export type Permission =
   | "students.manage"
   | "students.promote"
   | "teachers.view"
+  | "teachers.manage"
+  | "fees.view"
+  | "fees.manage"
   | "settings.manage"
   | "users.manage"
   | "activity.view"
@@ -80,6 +83,9 @@ const PERMISSIONS: Record<AppRole, Permission[]> = {
     "students.manage",
     "students.promote",
     "teachers.view",
+    "teachers.manage",
+    "fees.view",
+    "fees.manage",
     "settings.manage",
     "users.manage",
     "activity.view",
@@ -90,11 +96,14 @@ const PERMISSIONS: Record<AppRole, Permission[]> = {
     "students.manage",
     "students.promote",
     "teachers.view",
+    "teachers.manage",
+    "fees.view",
+    "fees.manage",
     "activity.view",
     "dashboard.admin",
   ],
-  accountant: ["students.view", "dashboard.admin"],
-  teacher: ["students.view", "dashboard.admin"],
+  accountant: ["students.view", "fees.view", "fees.manage", "dashboard.admin"],
+  teacher: ["students.view", "teachers.view", "dashboard.admin"],
   transport_staff: ["students.view", "dashboard.admin"],
   guardian: ["portal.view"],
   student: ["portal.view"],
