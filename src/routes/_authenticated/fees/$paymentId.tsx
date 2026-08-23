@@ -31,6 +31,13 @@ function ReceiptPage() {
     ...studentQuery(payment.data?.student_id ?? ""),
     enabled: !!payment.data?.student_id,
   });
+  const invoices = useQuery({
+    ...studentInvoicesQuery(payment.data?.student_id ?? ""),
+    enabled: !!payment.data?.student_id,
+  });
+  const invoiceMonth =
+    invoices.data?.find((i) => i.id === payment.data?.invoice_id)?.period_month ?? null;
+
 
   const cancel = useMutation({
     mutationFn: async () => {
