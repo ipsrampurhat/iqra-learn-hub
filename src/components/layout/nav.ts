@@ -52,11 +52,11 @@ export const NAV: NavGroup[] = [
     title: "Operations",
     items: [
       { label: "Fees & Receipts", to: "/fees", icon: Wallet, permission: "fees.view" },
-      { label: "Transport", to: "/transport", icon: Bus, permission: "students.view", soon: true },
-      { label: "Attendance", to: "/attendance", icon: CalendarCheck, permission: "students.view", soon: true },
-      { label: "Homework", to: "/homework", icon: BookOpen, permission: "students.view", soon: true },
-      { label: "Exams & Results", to: "/exams", icon: GraduationCap, permission: "students.view", soon: true },
-      { label: "Reports", to: "/reports", icon: BarChart3, permission: "students.view", soon: true },
+      { label: "Transport", to: "/transport", icon: Bus, permission: "transport.view" },
+      { label: "Attendance", to: "/attendance", icon: CalendarCheck, permission: "attendance.view" },
+      { label: "Homework", to: "/homework", icon: BookOpen, permission: "homework.view" },
+      { label: "Exams & Results", to: "/exams", icon: GraduationCap, permission: "exams.view" },
+      { label: "Reports", to: "/reports", icon: BarChart3, permission: "reports.view" },
     ],
   },
   {
