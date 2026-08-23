@@ -592,3 +592,13 @@ export const marksForStudentQuery = (studentId: string) =>
       return (data ?? []) as unknown as MarkRow[];
     },
   });
+
+export const allExamSubjectsQuery = () =>
+  queryOptions({
+    queryKey: ["exam_subjects", "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("exam_subjects").select("*").order("sort_order");
+      if (error) throw error;
+      return (data ?? []) as unknown as ExamSubjectRow[];
+    },
+  });
