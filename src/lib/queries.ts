@@ -421,3 +421,184 @@ export const paymentQuery = (id: string) =>
       return (data ?? null) as unknown as PaymentRow | null;
     },
   });
+
+// ============================== Phase 3 ==============================
+
+export type AttendanceRow = {
+  id: string;
+  student_id: string;
+  class_id: string | null;
+  section_id: string | null;
+  attend_date: string;
+  status: string;
+  remarks: string | null;
+  marked_by_name: string | null;
+};
+
+export type HomeworkRow = {
+  id: string;
+  class_id: string | null;
+  section_id: string | null;
+  subject: string;
+  title: string;
+  details: string | null;
+  given_date: string;
+  due_date: string | null;
+  assigned_by_name: string | null;
+  created_at: string;
+};
+
+export type ExamRow = {
+  id: string;
+  name: string;
+  exam_type: string;
+  class_id: string | null;
+  session_id: string | null;
+  start_date: string | null;
+  is_published: boolean;
+  created_at: string;
+};
+
+export type ExamSubjectRow = {
+  id: string;
+  exam_id: string;
+  name: string;
+  max_marks: number;
+  pass_marks: number;
+  sort_order: number;
+};
+
+export type MarkRow = {
+  id: string;
+  exam_id: string;
+  exam_subject_id: string;
+  student_id: string;
+  marks_obtained: number | null;
+  is_absent: boolean;
+  remarks: string | null;
+};
+
+export const attendanceForDateQuery = (date: string) =>
+  queryOptions({
+    queryKey: ["attendance", date],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("attendance").select("*").eq("attend_date", date);
+      if (error) throw error;
+      return (data ?? []) as unknown as AttendanceRow[];
+    },
+  });
+
+export const attendanceForStudentQuery = (studentId: string) =>
+  queryOptions({
+    queryKey: ["attendance_student", studentId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("attendance")
+        .select("*")
+        .eq("student_id", studentId)
+        .order("attend_date", { ascending: false })
+        .limit(120);
+      if (error) throw error;
+      return (data ?? []) as unknown as AttendanceRow[];
+    },
+  });
+
+export const attendanceRangeQuery = (from: string, to: string) =>
+  queryOptions({
+    queryKey: ["attendance_range", from, to],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("attendance")
+        .select("*")
+        .gte("attend_date", from)
+        .lte("attend_date", to);
+      if (error) throw error;
+      return (data ?? []) as unknown as AttendanceRow[];
+    },
+  });
+
+export const homeworkQuery = (classId?: string) =>
+  queryOptions({
+    queryKey: ["homework", classId ?? "all"],
+    queryFn: async () => {
+      let q = supabase
+        .from("homework")
+        .select("*")
+        .order("given_date", { ascending: false })
+        .limit(200);
+      if (classId) q = q.eq("class_id", classId);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as unknown as HomeworkRow[];
+    },
+  });
+
+export const examsQuery = () =>
+  queryOptions({
+    queryKey: ["exams"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("exams")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as unknown as ExamRow[];
+    },
+  });
+
+export const examQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["exam", id],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("exams").select("*").eq("id", id).maybeSingle();
+      if (error) throw error;
+      return (data ?? null) as unknown as ExamRow | null;
+    },
+  });
+
+export const examSubjectsQuery = (examId: string) =>
+  queryOptions({
+    queryKey: ["exam_subjects", examId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("exam_subjects")
+        .select("*")
+        .eq("exam_id", examId)
+        .order("sort_order");
+      if (error) throw error;
+      return (data ?? []) as unknown as ExamSubjectRow[];
+    },
+  });
+
+export const examMarksQuery = (examId: string) =>
+  queryOptions({
+    queryKey: ["exam_marks", examId],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("exam_marks").select("*").eq("exam_id", examId);
+      if (error) throw error;
+      return (data ?? []) as unknown as MarkRow[];
+    },
+  });
+
+export const marksForStudentQuery = (studentId: string) =>
+  queryOptions({
+    queryKey: ["exam_marks_student", studentId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("exam_marks")
+        .select("*")
+        .eq("student_id", studentId);
+      if (error) throw error;
+      return (data ?? []) as unknown as MarkRow[];
+    },
+  });
+
+export const allExamSubjectsQuery = () =>
+  queryOptions({
+    queryKey: ["exam_subjects", "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("exam_subjects").select("*").order("sort_order");
+      if (error) throw error;
+      return (data ?? []) as unknown as ExamSubjectRow[];
+    },
+  });

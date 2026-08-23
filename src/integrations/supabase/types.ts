@@ -74,6 +74,67 @@ export type Database = {
         }
         Relationships: []
       }
+      attendance: {
+        Row: {
+          attend_date: string
+          class_id: string | null
+          created_at: string
+          id: string
+          marked_by: string | null
+          marked_by_name: string | null
+          remarks: string | null
+          section_id: string | null
+          status: string
+          student_id: string
+        }
+        Insert: {
+          attend_date?: string
+          class_id?: string | null
+          created_at?: string
+          id?: string
+          marked_by?: string | null
+          marked_by_name?: string | null
+          remarks?: string | null
+          section_id?: string | null
+          status?: string
+          student_id: string
+        }
+        Update: {
+          attend_date?: string
+          class_id?: string | null
+          created_at?: string
+          id?: string
+          marked_by?: string | null
+          marked_by_name?: string | null
+          remarks?: string | null
+          section_id?: string | null
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       classes: {
         Row: {
           created_at: string
@@ -100,6 +161,153 @@ export type Database = {
           sort_order?: number
         }
         Relationships: []
+      }
+      exam_marks: {
+        Row: {
+          created_at: string
+          entered_by: string | null
+          exam_id: string
+          exam_subject_id: string
+          id: string
+          is_absent: boolean
+          marks_obtained: number | null
+          remarks: string | null
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          entered_by?: string | null
+          exam_id: string
+          exam_subject_id: string
+          id?: string
+          is_absent?: boolean
+          marks_obtained?: number | null
+          remarks?: string | null
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          entered_by?: string | null
+          exam_id?: string
+          exam_subject_id?: string
+          id?: string
+          is_absent?: boolean
+          marks_obtained?: number | null
+          remarks?: string | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_marks_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_marks_exam_subject_id_fkey"
+            columns: ["exam_subject_id"]
+            isOneToOne: false
+            referencedRelation: "exam_subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_marks_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_subjects: {
+        Row: {
+          created_at: string
+          exam_id: string
+          id: string
+          max_marks: number
+          name: string
+          pass_marks: number
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          exam_id: string
+          id?: string
+          max_marks?: number
+          name: string
+          pass_marks?: number
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          exam_id?: string
+          id?: string
+          max_marks?: number
+          name?: string
+          pass_marks?: number
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_subjects_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exams: {
+        Row: {
+          class_id: string | null
+          created_at: string
+          created_by: string | null
+          exam_type: string
+          id: string
+          is_published: boolean
+          name: string
+          session_id: string | null
+          start_date: string | null
+        }
+        Insert: {
+          class_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          exam_type?: string
+          id?: string
+          is_published?: boolean
+          name: string
+          session_id?: string | null
+          start_date?: string | null
+        }
+        Update: {
+          class_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          exam_type?: string
+          id?: string
+          is_published?: boolean
+          name?: string
+          session_id?: string | null
+          start_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exams_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exams_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "academic_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       fee_invoices: {
         Row: {
@@ -293,6 +501,63 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      homework: {
+        Row: {
+          assigned_by: string | null
+          assigned_by_name: string | null
+          class_id: string | null
+          created_at: string
+          details: string | null
+          due_date: string | null
+          given_date: string
+          id: string
+          section_id: string | null
+          subject: string
+          title: string
+        }
+        Insert: {
+          assigned_by?: string | null
+          assigned_by_name?: string | null
+          class_id?: string | null
+          created_at?: string
+          details?: string | null
+          due_date?: string | null
+          given_date?: string
+          id?: string
+          section_id?: string | null
+          subject: string
+          title: string
+        }
+        Update: {
+          assigned_by?: string | null
+          assigned_by_name?: string | null
+          class_id?: string | null
+          created_at?: string
+          details?: string | null
+          due_date?: string | null
+          given_date?: string
+          id?: string
+          section_id?: string | null
+          subject?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "homework_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "homework_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
             referencedColumns: ["id"]
           },
         ]
